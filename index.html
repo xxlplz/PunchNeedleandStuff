@@ -132,6 +132,79 @@
     <img src="images/work-3.jpg" class="work-image" data-gallery="latest" title="Niyama Tote Bag">
 
 </div>
+
+
+<!-- ==========================
+     Past Events
+========================== -->
+
+<section id="past-events" class="past-events-section">
+
+  <h2>Past Events</h2>
+
+  <div class="event-container">
+
+    <!-- Main Event Image -->
+    <div class="event-main-image">
+      <img
+        id="eventMainImage"
+        src="images/events/event-1.jpg"
+        alt="XXL PLZ Past Event"
+        onclick="openEventLightbox(this.src)"
+      >
+    </div>
+
+    <!-- Event Information -->
+    <div class="event-info">
+
+      <h3>Name Event</h3>
+      <p>Event Name Here</p>
+
+      <h3>Venue</h3>
+      <p>Location Here</p>
+
+      <h3>Date</h3>
+      <p>DD Month YYYY</p>
+
+      <h3>Time</h3>
+      <p>00:00 AM – 00:00 PM</p>
+
+    </div>
+
+  </div>
+
+  <!-- Event Gallery -->
+  <div class="event-gallery">
+
+    <img src="images/events/event-1.jpg"
+         alt="Event photo 1"
+         onclick="changeEventImage(this)">
+
+    <img src="images/events/event-2.jpg"
+         alt="Event photo 2"
+         onclick="changeEventImage(this)">
+
+    <img src="images/events/event-3.jpg"
+         alt="Event photo 3"
+         onclick="changeEventImage(this)">
+
+    <img src="images/events/event-4.jpg"
+         alt="Event photo 4"
+         onclick="changeEventImage(this)">
+
+  </div>
+
+</section>
+
+<!-- Event Lightbox -->
+<div id="eventLightbox" class="event-lightbox"
+     onclick="closeEventLightbox()">
+
+  <span class="event-close">&times;</span>
+
+  <img id="eventLightboxImage" src="" alt="Event photo">
+
+</div>
     
 <p class="instagram-link">
 For more photos:
