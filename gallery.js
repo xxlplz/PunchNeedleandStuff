@@ -211,3 +211,22 @@ document.addEventListener("keydown", (e) => {
     }
 
 });
+
+
+// ==========================
+// Past Events Gallery
+// ==========================
+
+function changeEventImage(image) {
+  document.getElementById("eventMainImage").src = image.src;
+}
+
+function openEventLightbox(src) {
+  document.getElementById("eventLightboxImage").src = src;
+  document.getElementById("eventLightbox").style.display = "flex";
+}
+
+function closeEventLightbox() {
+  document.getElementById("eventLightbox").style.display = "none";
+}
+
