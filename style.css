@@ -381,16 +381,11 @@ nav a{
 
 }
 
-.works{
-
-    display:grid;
-
-    grid-template-columns:repeat(4,1fr);
-
-    gap:20px;
-
-    padding:0 8%;
-
+.works {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    padding: 0;
 }
 
 
@@ -1936,9 +1931,9 @@ footer{
 ========================== */
 
 .past-events-section {
-  max-width: 1100px;
-  margin: 100px auto;
-  padding: 40px 30px;
+    width: 100%;
+    margin: 0;
+    padding: 100px 8%;
 }
 
 .past-events-section h2 {
