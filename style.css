@@ -917,6 +917,7 @@ nav a {
 }
 
 
+
 /* ======================================================
    11. PAST EVENTS
 ====================================================== */
@@ -927,27 +928,26 @@ nav a {
     max-width: 1200px;
     margin: 0 auto;
     padding: 80px 40px;
+
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 80px;
+    align-items: center;
 }
 
 
 /* Main Event Image */
 
 .past-events-gallery {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    width: 100%;
 }
 
-.past-events-gallery #mainImage {
+.past-events-gallery img {
+    display: block;
     width: 100%;
     max-width: 500px;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    display: block;
 }
 
 
