@@ -93,7 +93,7 @@ document.querySelectorAll(".custom-slider").forEach((slider) => {
 
             showSlide(index);
 
-        }, 4000);
+        }, 2500);
 
     }
 
