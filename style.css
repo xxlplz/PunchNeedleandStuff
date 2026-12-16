@@ -2161,3 +2161,89 @@ footer{
     }
 }
 
+
+/* ==========================
+   Color Modal Navigation
+========================== */
+
+.color-prev,
+.color-next,
+.color-close {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    cursor: pointer;
+    transition: 0.25s;
+    backdrop-filter: blur(6px);
+    z-index: 10;
+}
+
+/* Previous / Next */
+
+.color-prev,
+.color-next {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+}
+
+.color-prev {
+    left: 30px;
+}
+
+.color-next {
+    right: 30px;
+}
+
+/* Close Button */
+
+.color-close {
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    font-size: 26px;
+}
+
+/* Hover */
+
+.color-prev:hover,
+.color-next:hover,
+.color-close:hover {
+    background: white;
+    color: black;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .color-prev {
+        left: 10px;
+    }
+
+    .color-next {
+        right: 10px;
+    }
+
+    .color-prev,
+    .color-next {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .color-close {
+        top: 10px;
+        right: 10px;
+    }
+
+}
+
