@@ -1997,14 +1997,32 @@ footer{
   object-fit: contain;
 }
 
+
 .event-close {
-  position: absolute;
-  top: 25px;
-  right: 35px;
-  color: white;
-  font-size: 40px;
-  cursor: pointer;
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 28px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.25s;
+    backdrop-filter: blur(6px);
 }
+
+.event-close:hover {
+    background: white;
+    color: black;
+}
+
 
 /* Mobile */
 
