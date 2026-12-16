@@ -215,6 +215,7 @@ document.addEventListener("keydown", (e) => {
 
 
 
+
 // ==========================
 // Past Events Lightbox
 // ==========================
@@ -222,7 +223,6 @@ document.addEventListener("keydown", (e) => {
 let eventImages = [];
 let eventCurrentIndex = 0;
 
-// Collect all event images
 function getEventImages() {
     eventImages = Array.from(
         document.querySelectorAll(
@@ -231,9 +231,7 @@ function getEventImages() {
     );
 }
 
-// Open Lightbox
 function openEventLightbox(image) {
-
     getEventImages();
 
     eventCurrentIndex = eventImages.indexOf(image);
@@ -241,18 +239,16 @@ function openEventLightbox(image) {
     if (eventCurrentIndex === -1) return;
 
     showEventImage();
+
+    document.getElementById("eventLightbox").style.display = "flex";
 }
 
-// Display current image
 function showEventImage() {
-
     document.getElementById("eventLightboxImage").src =
         eventImages[eventCurrentIndex].src;
 }
 
-// Previous / Next
 function changeEventImage(direction, event) {
-
     event.stopPropagation();
 
     eventCurrentIndex += direction;
@@ -268,9 +264,7 @@ function changeEventImage(direction, event) {
     showEventImage();
 }
 
-// Close Lightbox
 function closeEventLightbox(event) {
-
     if (event) event.stopPropagation();
 
     document.getElementById("eventLightbox").style.display = "none";
