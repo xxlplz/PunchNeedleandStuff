@@ -41,74 +41,51 @@
 
         <h4>Gallery</h4>
 
-        <div class="color-list">
+<!-- Event Gallery -->
+<div class="event-gallery">
 
-            <img src="images/beading/c-pink1.jpg"
-                 alt="Thai Flower"
-                 title="Ribbon Pink1"
-                 onclick="openColor(this.src, this.title)">
+  <img src="images/past-events/ifexpowinter2026-sq_01.JPG"
+       alt="IF Expo Winter 26"
+       onclick="openEventLightbox(this)">
 
-            <img src="images/beading/c-pink2.jpg"
-                 alt="Thai Flower"
-                 title="Ribbon Pink2"
-                 onclick="openColor(this.src, this.title)">
+  <img src="images/past-events/ifexpowinter2026-sq_02.JPG"
+       alt="IF Expo Winter 26"
+       onclick="openEventLightbox(this)">
 
-            <img src="images/beading/c-yellow1.jpg"
-                 alt="Thai Flower"
-                 title="Ribbon Yellow1"
-                 onclick="openColor(this.src, this.title)">
+  <img src="images/past-events/ifexpowinter2026-sq_03.JPG"
+       alt="IF Expo Winter 26"
+       onclick="openEventLightbox(this)">
 
-            <img src="images/beading/c-yellow2.jpg"
-                 alt="Thai Flower"
-                 title="Ribbon Yellow2"
-                 onclick="openColor(this.src, this.title)">
+  <img src="images/past-events/ifexpowinter2026-sq_04.JPG"
+       alt="IF Expo Winter 26"
+       onclick="openEventLightbox(this)">
 
-            <img src="images/beading/c-green1.jpg"
-                 alt="Thai Flower"
-                 title="Ribbon Green"
-                 onclick="openColor(this.src, this.title)">
+</div>
 
-            <img src="images/beading/c-blue1.jpg"
-                 alt="Thai Flower"
-                 title="Ribbon Blue"
-                 onclick="openColor(this.src, this.title)">
+</section>
 
-        </div>
 
-    </div>
+<!-- Event Lightbox -->
+<div id="eventLightbox" class="event-lightbox"
+     onclick="closeEventLightbox()">
 
-    <!-- Product Lightbox -->
-    <div class="lightbox">
+  <span class="event-close"
+        onclick="closeEventLightbox(event)">&times;</span>
 
-        <button class="lightbox-close">&times;</button>
+  <button class="event-prev"
+          onclick="changeEventImage(-1, event)">&#10094;</button>
 
-        <button class="left">&#10094;</button>
+  <img id="eventLightboxImage"
+       src=""
+       alt="Event photo"
+       onclick="event.stopPropagation()">
 
-        <img class="lightbox-image" src="" alt="">
+  <button class="event-next"
+          onclick="changeEventImage(1, event)">&#10095;</button>
 
-        <button class="right">&#10095;</button>
+</div>
 
-    </div>
-
-    <!-- Color Modal -->
-    <div id="colorModal" class="color-modal" onclick="closeColor()">
-
-        <button class="color-prev" onclick="changeColor(-1, event)">&#10094;</button>
-
-        <div class="color-preview" onclick="event.stopPropagation()">
-
-            <button class="color-close" onclick="closeColor()">&times;</button>
-
-            <img id="colorImage">
-
-            <div id="colorTitle"></div>
-
-        </div>
-
-        <button class="color-next" onclick="changeColor(1, event)">&#10095;</button>
-
-    </div>
-
+        
     <script src="product.js"></script>
 
 </main>
