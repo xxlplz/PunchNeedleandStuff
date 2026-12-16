@@ -1156,13 +1156,11 @@ footer {
         padding: 0 5%;
     }
 
-    .product-page,
-    .past-events {
-        grid-template-columns: 1fr;
-        padding: 40px 20px;
-        gap: 40px;
-    }
-
+.product-page {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+    gap: 40px;
+}
 }
 
 
@@ -1339,6 +1337,31 @@ footer {
 
 }
 
+/* Past Events */
+
+.past-events {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+    gap: 25px;
+}
+
+.past-events-gallery img {
+    margin: 0 auto;
+}
+
+.event-gallery {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.event-info {
+    padding: 0;
+}
+
+.event-info h3 {
+    margin-top: 18px;
+}
 
 /* ======================================================
    16. RESPONSIVE - SMALL MOBILE
