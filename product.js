@@ -70,41 +70,96 @@ productRight.addEventListener("click",()=>{
 
 
 
+
 // ==========================
 // Color Modal
 // ==========================
 
+const colorModal = document.getElementById("colorModal");
+const colorImage = document.getElementById("colorImage");
+const colorTitle = document.getElementById("colorTitle");
+
+const colorItems = [...document.querySelectorAll(".color-list img")];
+
+let colorIndex = 0;
+
+
+// Open Color Modal
+
 function openColor(src, title){
 
-    document.getElementById("colorModal").style.display="flex";
+    colorIndex = colorItems.findIndex(img => img.src === src);
 
-    document.getElementById("colorImage").src = src;
+    if(colorIndex === -1) return;
 
-    document.getElementById("colorTitle").innerText = title;
+    showColor();
+
+    colorModal.style.display = "flex";
 
 }
 
 
+// Show Color Image
+
+function showColor(){
+
+    colorImage.src = colorItems[colorIndex].src;
+
+    colorTitle.innerText = colorItems[colorIndex].title;
+
+}
+
+
+// Previous / Next Color
+
+function changeColor(direction, e){
+
+    e.stopPropagation();
+
+    colorIndex += direction;
+
+    if(colorIndex >= colorItems.length){
+        colorIndex = 0;
+    }
+
+    if(colorIndex < 0){
+        colorIndex = colorItems.length - 1;
+    }
+
+    showColor();
+
+}
+
+
+// Close Color Modal
 
 function closeColor(){
 
-    document.getElementById("colorModal").style.display="none";
+    colorModal.style.display = "none";
 
 }
 
 
-
-// ESC close color modal
+// Keyboard Control
 
 document.addEventListener("keydown", function(e){
 
+    if(colorModal.style.display !== "flex") return;
+
     if(e.key === "Escape"){
-
         closeColor();
+    }
 
+    if(e.key === "ArrowLeft"){
+        changeColor(-1, e);
+    }
+
+    if(e.key === "ArrowRight"){
+        changeColor(1, e);
     }
 
 });
+
 
 
 
