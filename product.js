@@ -1,9 +1,9 @@
+
 // ==========================
 // Product Gallery
 // ==========================
 
 const mainImage = document.getElementById("mainImage");
-
 const thumbs = document.querySelectorAll(".thumb");
 
 let current = 0;
@@ -13,7 +13,9 @@ let current = 0;
 // Change Main Image
 // ==========================
 
-function changeImage(img){
+function changeImage(img) {
+
+    if (!mainImage) return;
 
     mainImage.src = img.src;
 
@@ -24,7 +26,6 @@ function changeImage(img){
     img.classList.add("active");
 
     current = [...thumbs].indexOf(img);
-
 }
 
 
@@ -33,42 +34,39 @@ function changeImage(img){
 // ==========================
 
 const productLeft = document.querySelector(".product-gallery .left");
-
 const productRight = document.querySelector(".product-gallery .right");
 
+if (productLeft && thumbs.length > 0) {
 
+    productLeft.addEventListener("click", () => {
 
-productLeft.addEventListener("click",()=>{
+        current--;
 
-    current--;
+        if (current < 0) {
+            current = thumbs.length - 1;
+        }
 
-    if(current < 0){
+        changeImage(thumbs[current]);
 
-        current = thumbs.length - 1;
+    });
 
-    }
+}
 
-    changeImage(thumbs[current]);
+if (productRight && thumbs.length > 0) {
 
-});
+    productRight.addEventListener("click", () => {
 
+        current++;
 
+        if (current >= thumbs.length) {
+            current = 0;
+        }
 
-productRight.addEventListener("click",()=>{
+        changeImage(thumbs[current]);
 
-    current++;
+    });
 
-    if(current >= thumbs.length){
-
-        current = 0;
-
-    }
-
-    changeImage(thumbs[current]);
-
-});
-
-
+}
 
 
 // ==========================
@@ -84,13 +82,13 @@ const colorItems = [...document.querySelectorAll(".color-list img")];
 let colorIndex = 0;
 
 
-// Open Color Modal
+function openColor(src, title) {
 
-function openColor(src, title){
+    if (!colorModal || !colorImage || !colorTitle) return;
 
     colorIndex = colorItems.findIndex(img => img.src === src);
 
-    if(colorIndex === -1) return;
+    if (colorIndex === -1) return;
 
     showColor();
 
@@ -99,30 +97,29 @@ function openColor(src, title){
 }
 
 
-// Show Color Image
+function showColor() {
 
-function showColor(){
+    if (!colorImage || !colorTitle || !colorItems.length) return;
 
     colorImage.src = colorItems[colorIndex].src;
-
     colorTitle.innerText = colorItems[colorIndex].title;
 
 }
 
 
-// Previous / Next Color
+function changeColor(direction, e) {
 
-function changeColor(direction, e){
+    if (e) e.stopPropagation();
 
-    e.stopPropagation();
+    if (!colorItems.length) return;
 
     colorIndex += direction;
 
-    if(colorIndex >= colorItems.length){
+    if (colorIndex >= colorItems.length) {
         colorIndex = 0;
     }
 
-    if(colorIndex < 0){
+    if (colorIndex < 0) {
         colorIndex = colorItems.length - 1;
     }
 
@@ -131,193 +128,171 @@ function changeColor(direction, e){
 }
 
 
-// Close Color Modal
+function closeColor() {
 
-function closeColor(){
-
-    colorModal.style.display = "none";
+    if (colorModal) {
+        colorModal.style.display = "none";
+    }
 
 }
-
-
-// Keyboard Control
-
-document.addEventListener("keydown", function(e){
-
-    if(colorModal.style.display !== "flex") return;
-
-    if(e.key === "Escape"){
-        closeColor();
-    }
-
-    if(e.key === "ArrowLeft"){
-        changeColor(-1, e);
-    }
-
-    if(e.key === "ArrowRight"){
-        changeColor(1, e);
-    }
-
-});
-
-
 
 
 // ==========================
 // Product Lightbox
 // ==========================
 
-
 const lightbox = document.querySelector(".lightbox");
-
 const lightboxImage = document.querySelector(".lightbox-image");
 
 const closeLightbox = document.querySelector(".lightbox-close");
-
 const lightboxLeft = document.querySelector(".lightbox .left");
-
 const lightboxRight = document.querySelector(".lightbox .right");
 
-
 let lightboxImages = [];
-
 let lightboxIndex = 0;
 
 
+function showLightbox() {
 
-// เปิด Lightbox เมื่อคลิกภาพใหญ่
-
-mainImage.addEventListener("click",()=>{
-
-
-    lightboxImages = [...thumbs].map(img => img.src);
-
-
-    lightboxIndex = current;
-
-
-    lightboxImage.src = lightboxImages[lightboxIndex];
-
-
-    lightbox.classList.add("show");
-
-
-});
-
-
-
-// แสดงรูปใน Lightbox
-
-function showLightbox(){
+    if (!lightboxImage || !lightboxImages.length) return;
 
     lightboxImage.src = lightboxImages[lightboxIndex];
 
 }
 
 
+// เปิด Lightbox เมื่อคลิกภาพหลัก
 
-// Lightbox Previous
+if (mainImage && lightbox && lightboxImage) {
 
-lightboxLeft.addEventListener("click",(e)=>{
+    mainImage.addEventListener("click", () => {
 
-    e.stopPropagation();
+        lightboxImages = thumbs.length
+            ? [...thumbs].map(img => img.src)
+            : [mainImage.src];
 
+        lightboxIndex = current;
 
-    lightboxIndex--;
+        showLightbox();
 
+        lightbox.classList.add("show");
 
-    if(lightboxIndex < 0){
+    });
 
-        lightboxIndex = lightboxImages.length - 1;
-
-    }
-
-
-    showLightbox();
-
-});
+}
 
 
+// Previous
 
-// Lightbox Next
+if (lightboxLeft) {
 
-lightboxRight.addEventListener("click",(e)=>{
+    lightboxLeft.addEventListener("click", (e) => {
 
-    e.stopPropagation();
+        e.stopPropagation();
+
+        if (!lightboxImages.length) return;
+
+        lightboxIndex--;
+
+        if (lightboxIndex < 0) {
+            lightboxIndex = lightboxImages.length - 1;
+        }
+
+        showLightbox();
+
+    });
+
+}
 
 
-    lightboxIndex++;
+// Next
 
+if (lightboxRight) {
 
-    if(lightboxIndex >= lightboxImages.length){
+    lightboxRight.addEventListener("click", (e) => {
 
-        lightboxIndex = 0;
+        e.stopPropagation();
 
-    }
+        if (!lightboxImages.length) return;
 
+        lightboxIndex++;
 
-    showLightbox();
+        if (lightboxIndex >= lightboxImages.length) {
+            lightboxIndex = 0;
+        }
 
-});
+        showLightbox();
 
+    });
+
+}
 
 
 // Close button
 
-closeLightbox.addEventListener("click",()=>{
+if (closeLightbox && lightbox) {
 
-    lightbox.classList.remove("show");
+    closeLightbox.addEventListener("click", () => {
+        lightbox.classList.remove("show");
+    });
 
-});
-
+}
 
 
 // Click outside image
 
-lightbox.addEventListener("click",(e)=>{
+if (lightbox) {
+
+    lightbox.addEventListener("click", (e) => {
+
+        if (e.target === lightbox) {
+            lightbox.classList.remove("show");
+        }
+
+    });
+
+}
 
 
-    if(e.target === lightbox){
+// ==========================
+// Keyboard Control
+// ==========================
 
-        lightbox.classList.remove("show");
+document.addEventListener("keydown", (e) => {
 
+    if (colorModal && colorModal.style.display === "flex") {
+
+        if (e.key === "Escape") {
+            closeColor();
+        }
+
+        if (e.key === "ArrowLeft") {
+            changeColor(-1, e);
+        }
+
+        if (e.key === "ArrowRight") {
+            changeColor(1, e);
+        }
+
+        return;
     }
 
-});
 
+    if (lightbox && lightbox.classList.contains("show")) {
 
+        if (e.key === "Escape") {
+            lightbox.classList.remove("show");
+        }
 
-// Keyboard control
+        if (e.key === "ArrowLeft" && lightboxLeft) {
+            lightboxLeft.click();
+        }
 
-document.addEventListener("keydown",(e)=>{
-
-
-    if(!lightbox.classList.contains("show")) return;
-
-
-
-    if(e.key === "Escape"){
-
-        lightbox.classList.remove("show");
+        if (e.key === "ArrowRight" && lightboxRight) {
+            lightboxRight.click();
+        }
 
     }
-
-
-
-    if(e.key === "ArrowLeft"){
-
-        lightboxLeft.click();
-
-    }
-
-
-
-    if(e.key === "ArrowRight"){
-
-        lightboxRight.click();
-
-    }
-
 
 });
 
@@ -326,11 +301,21 @@ document.addEventListener("keydown",(e)=>{
 // Past Events Gallery Lightbox
 // ==========================
 
-const eventImages = [...document.querySelectorAll(".event-gallery img")];
+const eventImages = [
+    ...document.querySelectorAll(".event-gallery img")
+];
+
+const eventLightbox = document.getElementById("eventLightbox");
+const eventLightboxImage = document.getElementById("eventLightboxImage");
 
 let currentEventImage = 0;
 
+
+// Open Event Lightbox
+
 function openEventLightbox(image) {
+
+    if (!eventLightbox || !eventLightboxImage) return;
 
     currentEventImage = eventImages.indexOf(image);
 
@@ -338,20 +323,31 @@ function openEventLightbox(image) {
 
     showEventImage();
 
-    document.getElementById("eventLightbox").style.display = "flex";
+    eventLightbox.style.display = "flex";
+
 }
+
+
+// Show Event Image
 
 function showEventImage() {
 
-    const lightboxImage = document.getElementById("eventLightboxImage");
+    if (!eventLightboxImage || !eventImages.length) return;
 
-    lightboxImage.src = eventImages[currentEventImage].src;
-    lightboxImage.alt = eventImages[currentEventImage].alt;
+    eventLightboxImage.src = eventImages[currentEventImage].src;
+
+    eventLightboxImage.alt = eventImages[currentEventImage].alt;
+
 }
+
+
+// Previous / Next
 
 function changeEventImage(direction, e) {
 
-    e.stopPropagation();
+    if (e) e.stopPropagation();
+
+    if (!eventImages.length) return;
 
     currentEventImage += direction;
 
@@ -364,13 +360,22 @@ function changeEventImage(direction, e) {
     }
 
     showEventImage();
+
 }
+
+
+// Close Event Lightbox
 
 function closeEventLightbox(e) {
 
     if (e) e.stopPropagation();
 
-    document.getElementById("eventLightbox").style.display = "none";
-    document.getElementById("eventLightboxImage").src = "";
-}
+    if (!eventLightbox) return;
 
+    eventLightbox.style.display = "none";
+
+    if (eventLightboxImage) {
+        eventLightboxImage.src = "";
+    }
+
+}
