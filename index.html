@@ -207,15 +207,27 @@
 
 </section>
 
+
 <!-- Event Lightbox -->
 <div id="eventLightbox" class="event-lightbox"
      onclick="closeEventLightbox()">
 
-  <span class="event-close">&times;</span>
+  <span class="event-close"
+        onclick="closeEventLightbox(event)">&times;</span>
 
-  <img id="eventLightboxImage" src="" alt="Event photo">
+  <button class="event-prev"
+          onclick="changeEventImage(-1, event)">&#10094;</button>
+
+  <img id="eventLightboxImage"
+       src=""
+       alt="Event photo"
+       onclick="event.stopPropagation()">
+
+  <button class="event-next"
+          onclick="changeEventImage(1, event)">&#10095;</button>
 
 </div>
+
     
 <p class="instagram-link">
 For more photos:
