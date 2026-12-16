@@ -225,13 +225,21 @@
 
 <div id="colorModal" class="color-modal" onclick="closeColor()">
 
-    <div class="color-preview">
+    <button class="color-prev" onclick="changeColor(-1, event)">&#10094;</button>
 
-        <img id="colorImage" onclick="event.stopPropagation()">
+    <div class="color-preview" onclick="event.stopPropagation()">
+
+        <button class="color-close" onclick="closeColor()">&times;</button>
+
+        <img id="colorImage">
 
         <div id="colorTitle"></div>
 
     </div>
+
+    <button class="color-next" onclick="changeColor(1, event)">&#10095;</button>
+
+</div>
 
 </div>
     
