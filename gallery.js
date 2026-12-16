@@ -213,20 +213,21 @@ document.addEventListener("keydown", (e) => {
 });
 
 
-// ==========================
-// Past Events Gallery
-// ==========================
 
-function changeEventImage(image) {
-  document.getElementById("eventMainImage").src = image.src;
-}
+// ==========================
+// Event Lightbox
+// ==========================
 
 function openEventLightbox(src) {
-  document.getElementById("eventLightboxImage").src = src;
-  document.getElementById("eventLightbox").style.display = "flex";
+    const lightbox = document.getElementById("eventLightbox");
+    const lightboxImage = document.getElementById("eventLightboxImage");
+
+    lightboxImage.src = src;
+    lightbox.style.display = "flex";
 }
 
 function closeEventLightbox() {
-  document.getElementById("eventLightbox").style.display = "none";
-}
+    const lightbox = document.getElementById("eventLightbox");
 
+    lightbox.style.display = "none";
+}
