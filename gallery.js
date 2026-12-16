@@ -214,20 +214,64 @@ document.addEventListener("keydown", (e) => {
 
 
 
+
 // ==========================
-// Event Lightbox
+// Past Events Lightbox
 // ==========================
 
-function openEventLightbox(src) {
-    const lightbox = document.getElementById("eventLightbox");
-    const lightboxImage = document.getElementById("eventLightboxImage");
+let eventImages = [];
+let eventCurrentIndex = 0;
 
-    lightboxImage.src = src;
-    lightbox.style.display = "flex";
+// Collect all event images
+function getEventImages() {
+    eventImages = Array.from(
+        document.querySelectorAll(
+            ".event-main-image img, .event-gallery img"
+        )
+    );
 }
 
-function closeEventLightbox() {
-    const lightbox = document.getElementById("eventLightbox");
+// Open Lightbox
+function openEventLightbox(image) {
 
-    lightbox.style.display = "none";
+    getEventImages();
+
+    eventCurrentIndex = eventImages.indexOf(image);
+
+    if (eventCurrentIndex === -1) return;
+
+    showEventImage();
+}
+
+// Display current image
+function showEventImage() {
+
+    document.getElementById("eventLightboxImage").src =
+        eventImages[eventCurrentIndex].src;
+}
+
+// Previous / Next
+function changeEventImage(direction, event) {
+
+    event.stopPropagation();
+
+    eventCurrentIndex += direction;
+
+    if (eventCurrentIndex >= eventImages.length) {
+        eventCurrentIndex = 0;
+    }
+
+    if (eventCurrentIndex < 0) {
+        eventCurrentIndex = eventImages.length - 1;
+    }
+
+    showEventImage();
+}
+
+// Close Lightbox
+function closeEventLightbox(event) {
+
+    if (event) event.stopPropagation();
+
+    document.getElementById("eventLightbox").style.display = "none";
 }
