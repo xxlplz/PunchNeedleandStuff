@@ -320,3 +320,57 @@ document.addEventListener("keydown",(e)=>{
 
 
 });
+
+
+// ==========================
+// Past Events Gallery Lightbox
+// ==========================
+
+const eventImages = [...document.querySelectorAll(".event-gallery img")];
+
+let currentEventImage = 0;
+
+function openEventLightbox(image) {
+
+    currentEventImage = eventImages.indexOf(image);
+
+    if (currentEventImage === -1) return;
+
+    showEventImage();
+
+    document.getElementById("eventLightbox").style.display = "flex";
+}
+
+function showEventImage() {
+
+    const lightboxImage = document.getElementById("eventLightboxImage");
+
+    lightboxImage.src = eventImages[currentEventImage].src;
+    lightboxImage.alt = eventImages[currentEventImage].alt;
+}
+
+function changeEventImage(direction, e) {
+
+    e.stopPropagation();
+
+    currentEventImage += direction;
+
+    if (currentEventImage >= eventImages.length) {
+        currentEventImage = 0;
+    }
+
+    if (currentEventImage < 0) {
+        currentEventImage = eventImages.length - 1;
+    }
+
+    showEventImage();
+}
+
+function closeEventLightbox(e) {
+
+    if (e) e.stopPropagation();
+
+    document.getElementById("eventLightbox").style.display = "none";
+    document.getElementById("eventLightboxImage").src = "";
+}
+
